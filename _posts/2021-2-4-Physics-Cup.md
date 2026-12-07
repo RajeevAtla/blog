@@ -1,14 +1,13 @@
 ---
 layout: post
-mathjax: true
 title: "Using Lots of Geo in Physics"
 categories: misc
 comments: true
 ---
-Physics Cup 2012 Problem 10: A thin rod of mass $m$ and length $L$ is placed into a corner formed by a vertical wall and a horizontal floor so that the rod forms an angle $\alpha$ with the floor and is perpendicular to the line where the floor and the wall meet.
-The static coefficient of friction of the rod against the wall and against the floor is $\mu=\tan\beta$, which is not large enough for keeping the current position – as long as the only forces applied to the rod are the normal and and friction forces applied to its endpoints, and the gravity force $mg$ applied to its centre.
+Physics Cup 2012 Problem 10: A thin rod of mass $m$ and length $L$ is placed into a corner formed by a vertical wall and a horizontal floor so that the rod forms an angle $alpha$ with the floor and is perpendicular to the line where the floor and the wall meet.
+The static coefficient of friction of the rod against the wall and against the floor is $mu = tan beta$, which is not large enough for keeping the current position – as long as the only forces applied to the rod are the normal and and friction forces applied to its endpoints, and the gravity force $m g$ applied to its centre.
 What is the minimal additional force $F$ needed for maintaining the current position of the rod (assuming that its direction and application point are optimal)?
-Express your answer in terms of $m$, $g$, $\alpha$, and $\beta$.
+Express your answer in terms of $m$, $g$, $alpha$, and $beta$.
 
 ```Asymptote
 \begin{center}
@@ -40,17 +39,17 @@ Express your answer in terms of $m$, $g$, $\alpha$, and $\beta$.
 \end{center}
 ```
 
-![Diagram 1]({{ site.url }}/assets/images/physics_cup/diag1.png "Diagram 1")
+![Diagram 1](/assets/images/physics_cup/diag1.png "Diagram 1")
 
 ## Solution
 
 From dimensional analysis, we know that $F$ will take the form of
 
 $$
-    F = mg\, f \left (\alpha , \beta \right )
+F = m g thin f (alpha \, beta)
 $$
 
-Here, $f \left ( \alpha , \beta \right )$ is a function of the two variables.
+Here, $f (alpha \, beta)$ is a function of the two variables.
 Our goal is to find this function.
 
 I'm going to go off on a whim here and say that this problem's write up will include more of my own thoughts on how I would have approached this problem if it showed up on an actual competition, so it's probably going to differ from a formal write up, which is what most people would write for a formal solution, which is probably what you'll find online.
@@ -60,7 +59,7 @@ Therefore, it makes sense that the frictional forces are at their maximal value.
 Therefore,
 
 $$
-f_i = \mu N_i = N_i \tan{\beta}
+f_i = mu N_i = N_i tan beta
 $$
 
 We can now use the method of generalized forces $F_1$ and $F_2$, combining the normal and frictional forces for each end of the rod.
@@ -102,18 +101,18 @@ This allows us to finish the problem with less computation and less algebra.
 \end{center}
 ```
 
-![Diagram 2]({{ site.url }}/assets/images/physics_cup/diag2.png "Diagram 2")
+![Diagram 2](/assets/images/physics_cup/diag2.png "Diagram 2")
 
 The magnitude of $F_i$ can be determined using trigonometry.
 
 $$
-    |F_i| = \sqrt{f_i^2 + N_i^2} \\
-    = \sqrt{N_i^2 \tan^2 {\beta} + N_i^2 } \\
-    = N_i \sec{\beta} \\
-    = \frac{N_i}{\cos{\beta}} \\
+\| F_i \| = sqrt(f_i^2 + N_i^2)\
+= sqrt(N_i^2 tan^2 beta + N_i^2)\
+= N_i sec beta\
+= frac(N_i, cos beta)
 $$
 
-Furthermore, it is pretty obvious using trigonometry that the angle between $f_i$ and $N_i$ is $\beta$ (convince yourself of this fact)!
+Furthermore, it is pretty obvious using trigonometry that the angle between $f_i$ and $N_i$ is $beta$ (convince yourself of this fact)!
 At the risk of being too thorough, let's redraw our free body diagram (Some teachers or textbooks call this a vector diagram, a force diagram, or even a force vector diagram! It is, however, the same exact idea) (Not to scale) in terms of the generalized forces $F_i$.
 We also assign points, because - you guessed it - we're about to get dirty with some geometry.
 
@@ -180,68 +179,67 @@ We also assign points, because - you guessed it - we're about to get dirty with 
 \end{center}
 ```
 
-![Diagram 3]({{ site.url }}/assets/images/physics_cup/diag3.png "Diagram 3")
+![Diagram 3](/assets/images/physics_cup/diag3.png "Diagram 3")
 
 Now, put aside forces for a bit and think instead about torque.
 On the downlow, the goal of this problem is to explore as many shortcuts as possible.
 So, here's another one.
-The torque goes to zero, if the point about which we take the torques is collinear with points $\mathcal{A}$ and $\mathcal{B}$.
-We denote this point as $\mathcal{P}$.
+The torque goes to zero, if the point about which we take the torques is collinear with points $cal(A)$ and $cal(B)$.
+We denote this point as $cal(P)$.
 
 For this next bit of argument, you might need to flip back to a geometry textbook.
-We first show that $\angle \mathcal{APB} = \frac{\pi}{2}$.
+We first show that $angle cal(A P B) = pi / 2$.
 
 $$
-    \angle \mathcal{APB} = \pi - \angle \mathcal{PAC} - \angle \mathcal{PBC} \\
-    = \pi - \left ( \alpha + \beta \right) - \left ( \frac{\pi}{2} - \alpha - \beta \right)  \\
-    = \frac{\pi}{2} \\
+angle cal(A P B) = pi - angle cal(P A C) - angle cal(P B C)\
+= pi - (alpha + beta) - (pi / 2 - alpha - beta)\
+= pi / 2
 $$
 
-Using Thales's Theorem, we can see that $\mathcal{P}$ is on the circle with diameter $\mathcal{AB}$.
-Therefore, $\triangle \mathcal{PCB}$ is isosceles, since $\mathcal{PC}$ and $\mathcal{CB}$ are radii of the same circle.
+Using Thales's Theorem, we can see that $cal(P)$ is on the circle with diameter $cal(A B)$.
+Therefore, $triangle.stroked.t cal(P C B)$ is isosceles, since $cal(P C)$ and $cal(C B)$ are radii of the same circle.
 Therefore,
 
 $$
-    \angle \mathcal{PCC}_1 = \angle \mathcal{BCC}_1 + \angle \mathcal{PCB} \\
-    = \left ( \frac{\pi}{2} - \alpha \right) + \left ( \pi - 2 \angle \mathcal{PBC} \right ) \\
-    = \frac{3 \pi}{2} - \alpha - 2 \left ( \frac{\pi}{2} - \alpha - \beta \right) \\
-    = \frac{\pi}{2} + \alpha + 2 \beta \\
+angle cal(P C C)_1 = angle cal(B C C)_1 + angle cal(P C B)\
+= (pi / 2 - alpha) + (pi - 2 angle cal(P B C))\
+= frac(3 pi, 2) - alpha - 2 (pi / 2 - alpha - beta)\
+= pi / 2 + alpha + 2 beta
 $$
 
-To compute the torque due to gravity, which is applied a distance $\frac{L}{2}$ away from $\mathcal{P}$, we see that the angle between the direction the force is applied and $\mathcal{PC}$.
+To compute the torque due to gravity, which is applied a distance $L / 2$ away from $cal(P)$, we see that the angle between the direction the force is applied and $cal(P C)$.
 The torque is therefore,
 
 $$
-\tau = mg \frac{L}{2} \sin{\left (\frac{\pi}{2} + \alpha + 2 \beta \right)} = \frac{1}{2} mgL \cos{\left ( \alpha + 2 \beta \right)}
+tau = m g L / 2 sin (pi / 2 + alpha + 2 beta) = 1 / 2 m g L cos (alpha + 2 beta)
 $$
 
 We want to make this zero using the appropriate choice of $F$, our force that we will apply.
-To minimize $F$, we want to make the point of application of the force be as far from $\mathcal{P}$ as possible.
-Moreover, we want to make the direction of the force perpendicular to the line connecting the point of application to $\mathcal{P}$.
+To minimize $F$, we want to make the point of application of the force be as far from $cal(P)$ as possible.
+Moreover, we want to make the direction of the force perpendicular to the line connecting the point of application to $cal(P)$.
 
-We essentially have two choices of lengths: $\mathcal{AP}$ or $\mathcal{BP}$.
-Using the law of cosines on $\triangle \mathcal{PBC}$ and $\triangle \mathcal{PCA}$ (please actually do this computation!),
-
-$$
-    \mathcal{BP} = L \cos{\left ( \alpha + \beta \right)} \\
-    \mathcal{AP} = L \sin{\left ( \alpha + \beta \right)} \\
-$$
-
-We compare these two lengths and observe that $\mathcal{BP}$ is longer when $\alpha + \beta < \frac{\pi}{4}$ and vice versa.
-Therefore, the solution for $F_{\text{min}}$ is $\frac{\tau}{\ell_{\text{max}}}$, which we can write as
+We essentially have two choices of lengths: $cal(A P)$ or $cal(B P)$.
+Using the law of cosines on $triangle.stroked.t cal(P B C)$ and $triangle.stroked.t cal(P C A)$ (please actually do this computation!),
 
 $$
-F_{\text{min}} =
-\begin{cases}
-\frac{1}{2} mg \frac{\cos{ \left ( \alpha + 2 \beta \right)}}{\cos{\left ( \alpha + \beta \right)}},  0 \leq \alpha + \beta \leq \frac{\pi}{4} \\
-\frac{1}{2} mg \frac{\cos{ \left ( \alpha + 2 \beta \right)}}{\sin{\left ( \alpha + \beta \right)}},  \frac{\pi}{4} \leq \alpha + \beta \leq \frac{\pi}{2} \\
-\end{cases}
+cal(B P) = L cos (alpha + beta)\
+cal(A P) = L sin (alpha + beta)
+$$
+
+We compare these two lengths and observe that $cal(B P)$ is longer when $alpha + beta < pi / 4$ and vice versa.
+Therefore, the solution for $F_(upright("min"))$ is $tau / ell_(upright("max"))$, which we can write as
+
+$$
+F_(upright("min")) = cases(
+  1/2 m g frac(cos(alpha + 2 beta), cos(alpha + beta)) & 0 <= alpha + beta <= pi/4,
+  1/2 m g frac(cos(alpha + 2 beta), sin(alpha + beta)) & pi/4 <= alpha + beta <= pi/2,
+)
 $$
 
 ## Note
 
-We know that $\alpha, \beta \in \left [0, \frac{\pi}{2} \right]^2$ (think about this!).
-It is very possible that $\alpha + 2 \beta \geq \frac{\pi}{2}$ given the range for each degree of freedom.
-This, in turn, would cause the quantity $\cos{\left ( \alpha + 2 \beta \right)}$ to be negative, causing the torque due to gravity to be negative, and as a result causing the force applied to be against the direction it should be facing. This is indicative of a contradiction, so we can assume $\alpha + 2 \beta < \frac{\pi}{2}$.
-However, if $\alpha$ were to increase, then $\mathcal{C}$ would rise, which would be an energetic paradox (think as hard as you can about this!).
-The only conclusion then is that $\alpha$ cannot rise without falling back to a safe value.
+We know that $alpha \, beta in [0 \, pi / 2]^2$ (think about this!).
+It is very possible that $alpha + 2 beta gt.eq pi / 2$ given the range for each degree of freedom.
+This, in turn, would cause the quantity $cos (alpha + 2 beta)$ to be negative, causing the torque due to gravity to be negative, and as a result causing the force applied to be against the direction it should be facing. This is indicative of a contradiction, so we can assume $alpha + 2 beta < pi / 2$.
+However, if $alpha$ were to increase, then $cal(C)$ would rise, which would be an energetic paradox (think as hard as you can about this!).
+The only conclusion then is that $alpha$ cannot rise without falling back to a safe value.

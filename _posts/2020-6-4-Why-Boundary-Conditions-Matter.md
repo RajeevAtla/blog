@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "Why Boundary Conditions Matter"
 categories: misc
 comments: true
@@ -9,30 +8,30 @@ comments: true
 In this article, we are going to talk about some boundary conditions. I sound (▀̿Ĺ̯▀̿ ̿) when I'm talking about this lol.
 But in reality, I just go like ༼ つ ◕_◕ ༽つ with the physics and hope for something to happen. (~_^)
 
-Anayways, what we are going to think about today is the following: suppose we have a region of uniform volumetric charge density $ \rho$.
+Anayways, what we are going to think about today is the following: suppose we have a region of uniform volumetric charge density $rho$.
 
 ## Using the Integral Form of Gauss's Law
 
 Consider a Gaussian sphere of radius $r$.
-Let $Q$ be the charge enclosed in this sphere, which has a volume $\frac{4}{3} \pi r^3$.
-The definition of volumetric charge density is that $\rho$ is the ratio between the enclosed charge and the volume of the sphere.
+Let $Q$ be the charge enclosed in this sphere, which has a volume $4 / 3 pi r^3$.
+The definition of volumetric charge density is that $rho$ is the ratio between the enclosed charge and the volume of the sphere.
 That is
 
 $$
-\rho = \frac{Q}{\frac{4}{3} \pi r^3} \Rightarrow Q = \frac{4}{3} \pi \rho r^3
+rho = frac(Q, 4 / 3 pi r^3) arrow.r.double Q = 4 / 3 pi rho r^3
 $$
 
 Gauss's law states that
 
 $$
-\oint E \, dA = \frac{Q}{\epsilon_0}
+integral.cont E thin d A = Q / epsilon.alt_0
 $$
 
-The surface area of this sphere we are talking about is $A = 4 \pi r^2$, so the area can come out of the integral.
+The surface area of this sphere we are talking about is $A = 4 pi r^2$, so the area can come out of the integral.
 Simplifying a little,
 
 $$
-E = \frac{\rho V}{A \epsilon_0} = \frac{\rho }{\epsilon_0} \frac{\frac{4}{3} \pi r^3}{4 \pi r^2} = \frac{\rho r}{3 \epsilon_0}
+E = frac(rho V, A epsilon.alt_0) = rho / epsilon.alt_0 frac(4 / 3 pi r^3, 4 pi r^2) = frac(rho r, 3 epsilon.alt_0)
 $$
 
 Alright, this seems pretty legit. But who knows? ¯\(°_o)/¯
@@ -47,25 +46,25 @@ The divergence of a vector function is essentially a measure of the quantity of 
 Gauss's law in differential form is
 
 $$
-\nabla \cdot E = \frac{\rho}{\epsilon_0}
+nabla dot.op E = rho / epsilon.alt_0
 $$
 
-In Cartesian coordinates, the divergence of an electrical field $E = E_x \hat{x} + E_{y} \hat{y} + E_{z} \hat{z}$ is
+In Cartesian coordinates, the divergence of an electrical field $E = E_x hat(x) + E_y hat(y) + E_z hat(z)$ is
 
 $$
-\nabla \cdot E = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}
+nabla dot.op E = frac(partial E_x, partial x) + frac(partial E_y, partial y) + frac(partial E_z, partial z)
 $$
 
 We can easily see that the electrical field can be written as
 
 $$
-E = \langle E_x, E_y, E_z \rangle = \frac{\rho}{\epsilon_0} \langle ax, by, cz \rangle
+E = chevron.l E_x \, E_y \, E_z chevron.r = rho / epsilon.alt_0 chevron.l a x \, b y \, c z chevron.r
 $$
 
-for all $a+b+c = 1$.
+for all $a + b + c = 1$.
 This is a whole class of solutions to the problem.
 
-## Ahhhhh what happened $\dots$
+## Ahhhhh what happened $dots.h$
 
 Holy cow! ┬──┬ ノ( ゜-゜ノ) We got two different solutions to the same problem.
 And we used the same law.

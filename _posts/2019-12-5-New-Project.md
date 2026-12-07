@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "Target Acquired: Plasma Physics"
 categories: misc
 comments: true
@@ -23,6 +22,6 @@ That's all for today! Stay safe folks!
 
 Status:
 
-- [X] [Chapter 1]({{ site.url }}/plasmaphysics/2020/01/11/Intro-To-Plasma-Physics.html)
-- [X] [Chapter 2]({{ site.url }}/plasmaphysics/2020/02/22/More-Plasma-Physics.html)
+- [X] [Chapter 1](/plasmaphysics/2020/01/02/Intro-To-Plasma-Physics.html)
+- [X] [Chapter 2](/plasmaphysics/2020/04/02/More-Plasma-Physics.html)
 - [ ] Chapter 3 is currently being read and will be posted in the near future

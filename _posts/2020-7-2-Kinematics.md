@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "An Interesting Kinematics Problem"
 categories: misc
 comments: true
@@ -13,7 +12,7 @@ I was grinding some problems and came across a really interesting one.
 ## Problem
 
 A rabbit begins at the origin and a fox begins at (0, -a).
-At $t=0$, the rabbit begins moving with velocity $\boldsymbol{v}_r = v \boldsymbol{\hat{x}}$.
+At $t = 0$, the rabbit begins moving with velocity $bold(v)_r = v bold(hat(x))$.
 Simultaneously, the fox begins running directly after the rabbit with speed $v$.
 Find the distance betwen the animals after a long time.
 
@@ -23,7 +22,7 @@ It's important to make a diagram in these kinds of problems, as you can easily g
 We  draw a diagram using Asymptote, mostly because it looks really nice.
 This diagram shows the system at some point in time $t$.
 
-![Diagram 5]({{ site.url }}/assets/images/diagram5.png "Diagram 5")
+![Diagram 5](/assets/images/diagram5.png "Diagram 5")
 
 We also need to do some geometry (see next section).
 Let $O$ be the origin.
@@ -35,34 +34,38 @@ Let $D$ be the interesection of the horizontal and vertical components of the fo
 ## Some Geometry
 
 We start with some angle-chasing.
-Let $\angle ABC \equiv \theta$.
-By definition of components, $\overline{DB} \perp \overline{AD}$, so $\angle ABD = \theta - \frac{\pi}{2}$.
-By complementary angles, $\angle BAD = \frac{\pi}{2} - \angle ABD = \pi - \theta $.
-Let $r \equiv \overline{AB}$ and $x \equiv \overline{AD}$.
+Let $angle A B C equiv theta$.
+By definition of components, $overline(D B) perp overline(A D)$, so $angle A B D = theta - pi / 2$.
+By complementary angles, $angle B A D = pi / 2 - angle A B D = pi - theta$.
+Let $r equiv overline(A B)$ and $x equiv overline(A D)$.
 
 ## Critical Lemma
 
-We seek to show that throughout the motion, $r+x$ is conserved.
+We seek to show that throughout the motion, $r + x$ is conserved.
 
 Consider the frame of the rabbit.
-In this frame, the fox's horizontal velocity is $ v \cos{\theta}$.
+In this frame, the fox's horizontal velocity is $v cos theta$.
 Therefore,
 
-$$\frac{dx}{dt} = v \cos{\theta} - v$$
+$$
+frac(d x, d t) = v cos theta - v
+$$
 
 Now consider the frame of the fox.
-In this frame, the rabbit is running away at speed $- v \cos{\theta}$, so
+In this frame, the rabbit is running away at speed $- v cos theta$, so
 
-$$ \frac{dr}{dt} = v - v \cos{\theta} $$
+$$
+frac(d r, d t) = v - v cos theta
+$$
 
 Adding the two, we see that
-$\frac{d}{dt} \left (r+x \right) = 0$
+$frac(d, d t) (r + x) = 0$
 
 Implying that the quantity is conserved.
 
 ## Solution
 
-Initially, $r+x = a$. After a time $t \gg \frac{a}{v}$ has passed, there is effectively no vertical distance, so $r = x = \frac{a}{2}$.
+Initially, $r + x = a$. After a time $t gt.double a / v$ has passed, there is effectively no vertical distance, so $r = x = a / 2$.
 
 Notice that we used a conservation law here. Usually, we would have used a standard conservation law, like conservation of energy or momentum, but instead, we madee our own conservation law.
 ༼ʘ̚ل͜ʘ̚༽

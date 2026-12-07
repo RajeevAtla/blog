@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light dark;
+  --dark-text: light-dark(#000, #e4e4e4);
+  --dark-paper: light-dark(#fff, #181818);
+  --dark-muted: light-dark(#000, #bbb);
+  --dark-line: light-dark(#000, #535353);
+  --dark-code: light-dark(#fff, #212121);
+  --dark-row: light-dark(#fff, #222);
+  --dark-heading: light-dark(#fff, #303030);
+  --dark-quote: light-dark(#fff, #bbb);
+  --dark-table: light-dark(#2e2e2e, #e4e4e4);
+  --dark-link: light-dark(blue, #9ac8ff);
+  --dark-visited: light-dark(red, #ccacfc);
+  --dark-hover: light-dark(lime, #f5f5f5);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  color: var(--dark-text);
+  background-color: var(--dark-paper);
+}
+a {
+  color: var(--dark-link);
+}
+a:visited {
+  color: var(--dark-visited);
+}
+a:hover {
+  color: var(--dark-hover);
+}
+
+.site-header,
+.site-footer,
+pre,
+code,
+table,
+table td {
+  border-color: var(--dark-line);
+}
+.site-footer,
+.footer-col-wrapper,
+.social-links,
+.post-meta {
+  color: var(--dark-muted);
+}
+.social-media-list li a,
+.social-media-list li a:hover {
+  border-color: var(--dark-line);
+}
+blockquote {
+  color: var(--dark-quote);
+  border-color: var(--dark-line);
+}
+pre,
+code,
+.highlighter-rouge .highlight {
+  background-color: var(--dark-code);
+}
+table {
+  color: var(--dark-table);
+}
+table tr:nth-child(even) {
+  background-color: var(--dark-row);
+}
+table th {
+  background-color: var(--dark-heading);
+  border-color: var(--dark-heading);
+}
+
+.theme-header {
+  position: relative;
+}
+.theme-control {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 30px;
+  color: var(--dark-muted);
+  font-size: 0.875rem;
+}
+.theme-control select {
+  margin-inline-start: 0.35rem;
+  color: var(--dark-text);
+  background-color: var(--dark-code);
+  font: inherit;
+}
+.theme-control select:focus-visible {
+  outline: 2px solid var(--dark-link);
+  outline-offset: 2px;
+}
+@media screen and (max-width: 1300px) {
+  .theme-control {
+    inset-inline-end: 15px;
+  }
+}
+@media screen and (max-width: 320px) {
+  .theme-control {
+    font-size: 0.75rem;
+  }
+  .theme-control select {
+    margin-inline-start: 0;
+  }
+}
+
+.display-math {
+  display: block;
+  overflow-x: auto;
+}
+math {
+  color: inherit;
+}
+.boxed-equation math {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 3px;
+  border: 1px solid;
+}
+
+.missing-page {
+  margin: 10px auto;
+  max-width: 600px;
+  text-align: center;
+}
+.missing-page h1 {
+  margin: 30px 0;
+  font-size: 4em;
+  line-height: 1;
+  letter-spacing: -1px;
+}

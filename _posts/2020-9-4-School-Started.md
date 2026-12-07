@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "A Physics Analogy of School Starting Again"
 categories: misc
 comments: true
@@ -18,8 +17,8 @@ Translation is simply done by you, the gyroscope, and you can move forward with 
 This is much akin to time-translation.
 
 On the other hand is the more complex motion: the two different rotation axes.
-Let one axis $\theta \in \left[0, 2 \pi \right]$ represent fun and another axis $\phi \in \left[0, 2 \pi \right]$ represent work.
-If we let $\theta$ or $\phi$ stray too far from their central values of $\pi$, everything goes crazy and all hell breaks loose.
+Let one axis $theta in [0 \, 2 pi]$ represent fun and another axis $phi.alt in [0 \, 2 pi]$ represent work.
+If we let $theta$ or $phi.alt$ stray too far from their central values of $pi$, everything goes crazy and all hell breaks loose.
 This is when crazy amounts of gyration happen.
 If you have too much or too little of fun or work, then they start to affect each other.
 

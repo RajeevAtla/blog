@@ -1,0 +1,59 @@
+name: Build and deploy blog
+
+on:
+  pull_request:
+  push:
+    branches: [master, rust-blog]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Rust
+        run: rustup show
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: 0.15.0
+      - name: Check Rust
+        run: |
+          cargo fmt --all --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Check Markdown
+        run: |
+          pipx run --spec rumdl==0.2.77 rumdl check README.md _posts
+      - name: Check spelling
+        uses: crate-ci/typos@v1.53.0
+        with:
+          files: ./README.md ./_posts
+      - name: Build and verify the blog
+        run: |
+          cargo run --locked --release -- --production
+          python3 script/check_site.py
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

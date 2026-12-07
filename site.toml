@@ -1,0 +1,14 @@
+title = "Rajeev Atla"
+description = "My blog"
+url = "https://rajeevatla.com"
+base_path = "/blog"
+show_excerpts = true
+disqus_shortname = "rajeevatla"
+
+[author]
+name = "Rajeev Atla"
+email = "rajeev@rajeevatla.com"
+
+[social]
+github = "RajeevAtla"
+linkedin = "rajeev-atla"

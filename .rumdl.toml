@@ -1,0 +1,3 @@
+[global]
+# Math-heavy prose has long paragraphs and display equations in lists.
+enable = ["MD009", "MD010", "MD012", "MD031", "MD040", "MD046", "MD047"]

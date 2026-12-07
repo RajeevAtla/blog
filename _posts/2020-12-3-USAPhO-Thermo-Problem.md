@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "USAPhO 2012 A2"
 categories: misc
 comments: true
@@ -21,11 +20,11 @@ With some ease, we can say
 | Index | $P$ | $V$ | $T$ |
 |---|---|---|---|
 | 1 | $P_0$ | $V_0$ | $T_0$ |
-| 2 | $\alpha P_0$ | $ V_0 $ | $\alpha T_0$ |
-| 3 | & | $P_0 V_0 \alpha^{\frac{1}{\gamma}}$ | $T_0 \alpha^{\frac{1}{\gamma}}$ |
+| 2 | $alpha P_0$ | $V_0$ | $alpha T_0$ |
+| 3 | & | $P_0 V_0 alpha^(1 / gamma)$ | $T_0 alpha^(1 / gamma)$ |
 | 4 | $P_0$ | $V_0$ | $T_0$ |
 
-Here, we have use the ideal gas law and the adiabatic law that states $PV^{\gamma}$ is constant in an adiabatic process, where $\gamma = \frac{C_P}{C_V}$ is the adiabatic index.
+Here, we have use the ideal gas law and the adiabatic law that states $P V^gamma$ is constant in an adiabatic process, where $gamma = C_P / C_V$ is the adiabatic index.
 
 Next, we make a P-V diagram.
 In case you wanted to screw around with it, the Asymptote code is provided.
@@ -74,56 +73,56 @@ label("$Q_3 (\alpha^{\frac{1}{\gamma}} V_0, P_0)$", (Vnaught * alpha^(1.0/(gamma
 
 But all this code would be almost meaningless without the actual diagram, so here it is.
 
-![Diagram 7]({{ site.url }}/assets/images/diag7/diag7.png "Diagram 7")
+![Diagram 7](/assets/images/diag7/diag7.png "Diagram 7")
 
 The next part of this problem asks us to find the efficiency.
-The efficiency is defined as $\eta = 1 - \frac{Q_{\text{out}}}{Q_{\text{in}}}$.
+The efficiency is defined as $eta = 1 - Q_(upright("out")) / Q_(upright("in"))$.
 This is fairly easy to find, because we already have a way to find the input and output heats.
 
-Since the first step $1 \to 2$ is isochoric, and is obviously where heat is inputted,
+Since the first step $1 arrow.r 2$ is isochoric, and is obviously where heat is inputted,
 $$
-Q_{\text{in}} = n C_V T_0 \left ( \alpha - 1 \right)
+Q_(upright("in")) = n C_V T_0 (alpha - 1)
 $$
 
-Similarly, the third step $3 \to 1$ is isobaric, and is obviously the output step, we have
+Similarly, the third step $3 arrow.r 1$ is isobaric, and is obviously the output step, we have
 
 $$
-Q_{\text{out}} = -n C_P T_0 \left ( 1 - \alpha^{\frac{1}{\gamma}} \right )
+Q_(upright("out")) = - n C_P T_0 (1 - alpha^(1 / gamma))
 $$
 
 Substituting, we have
 
 $$
-\eta = 1 - \frac{n C_P T_0 \left ( 1 - \alpha^{\frac{1}{\gamma}} \right )}{n C_V T_0 \left ( \alpha - 1 \right)}
+eta = 1 - frac(n C_P T_0 (1 - alpha^(1 / gamma)), n C_V T_0 (alpha - 1))
 $$
 
-Recalling that $\gamma = \frac{C_P}{C_V}$ and simplifying,
+Recalling that $gamma = C_P / C_V$ and simplifying,
 
 $$
-\eta = 1 - \gamma \frac{1 - \alpha^{\frac{1}{\gamma}}}{1 - \alpha}
+eta = 1 - gamma frac(1 - alpha^(1 / gamma), 1 - alpha)
 $$
 
 Now we move onto the next part of the problem.
-We start with the fact that $P^{1- \gamma} T^{\gamma}$ is constant during an adiabatic process.
+We start with the fact that $P^(1 - gamma) T^gamma$ is constant during an adiabatic process.
 Therefore,
 
 $$
-P \propto T^{\frac{\gamma}{\gamma - 1}}
+P prop T^(frac(gamma, gamma - 1))
 $$
 
 To take care of the units (or lack thereof), we take the base 10 (or really any base - it doesn't exactly matter) logarithm.
 We have
 
 $$
-\log_{10}{P} = C + \frac{\gamma}{\gamma - 1} \log_{10}{T}
+log_10 P = C + frac(gamma, gamma - 1) log_10 T
 $$
 
-This means that the graph of $log_{10}{P}$ vs. $\log_{10}{T}$ has a slope of $\frac{\gamma}{\gamma - 1}$.
-This means that we have a way to measure $\gamma$ - through the slope, which we shall denote $m$.
+This means that the graph of $l o g_10 P$ vs. $log_10 T$ has a slope of $frac(gamma, gamma - 1)$.
+This means that we have a way to measure $gamma$ - through the slope, which we shall denote $m$.
 
 First, we find the log of both the temperature and the pressure at each data point.
 
-|$\log_{10}{T}$| $\log_{10}{P}$ |
+|$log_10 T$| $log_10 P$ |
 |---|---|
 |0.324 | 0.0828 |
 |0.344 | 0.149 |
@@ -132,4 +131,4 @@ First, we find the log of both the temperature and the pressure at each data poi
 |0.369 | 0.330 |
 
 Using this data, we get a slope of around 3.5.
-This means that $\gamma \approx 1.4$, which means the sample is approximately diatomic, which is expected for normal air.
+This means that $gamma approx 1.4$, which means the sample is approximately diatomic, which is expected for normal air.

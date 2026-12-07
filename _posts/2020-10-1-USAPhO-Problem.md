@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "A USAPhO Problem"
 categories: misc
 comments: true
@@ -14,45 +13,45 @@ First, we find the moment of inertia, using the parallel axis theorem.
 Since the stick is suspended a distance $R$ away from the center, we can write the moment of intertia as
 
 $$
-I = \frac{1}{12} ML^2 + MR^2
+I = 1 / 12 M L^2 + M R^2
 $$
 
 Next, we can compute the torque about this axis.
 
 $$
-\tau = -mgR \sin{\theta} \approx -mgR \theta
+tau = - m g R sin theta approx - m g R theta
 $$
 
 Using Newton's Second Law for rotational motion, we can write the equation
 
 $$
-\left (\frac{1}{12} ML^2 + MR^2 \right) \ddot{\theta} = - mgR \theta \Rightarrow \ddot{\theta} = - \frac{12gR}{L^2 + 12R^2} \theta
+(1 / 12 M L^2 + M R^2) dot.double(theta) = - m g R theta arrow.r.double dot.double(theta) = - frac(12 g R, L^2 + 12 R^2) theta
 $$
 
 This equation of motion is in the form of a simple harmonic oscillator, so we can simply write down that its period is
 
 $$
-T = 2 \pi \sqrt{\frac{L^2 + 12 R^2}{12gR}}
+T = 2 pi sqrt(frac(L^2 + 12 R^2, 12 g R))
 $$
 
 To use the data we are provided, we must turn this into a linear equation that can be plotted.
 Doing some algebraic manipulation on this equation, we get
 
 $$
-T^2 R = \frac{12 \pi^2 R^2}{3g} + \frac{\pi^2 L^2}{3g}
+T^2 R = frac(12 pi^2 R^2, 3 g) + frac(pi^2 L^2, 3 g)
 $$
 
 This indicates that we can plot $R^2$ on the x-axis and $T^2 R$ on the y-axis.
 If we do so, we will find that the slope will be
 
 $$
-m = \frac{12 \pi^2}{3g}
+m = frac(12 pi^2, 3 g)
 $$
 
 Similarly, the y-intercept of the line will be
 
 $$
-b = \frac{\pi^2 L^2}{3g}
+b = frac(pi^2 L^2, 3 g)
 $$
 
 We first compute $R^2$ and $T^2 R$ for each data point given and report the results below, using an appropriate number of significant figures.
@@ -123,15 +122,15 @@ draw(g, arrow = Arrow(HookHead));
 
 ```
 
-![Diagram 6]({{ site.url }}/assets/images/diag6/diag6.png "Diagram 3")
+![Diagram 6](/assets/images/diag6/diag6.png "Diagram 3")
 
 We see that $m = 4.09$ and $b = 0.713$.
 Solving the equations above, we see that
 
 $$
-g = \frac{12 \pi^2}{3m} = \frac{12 \pi^2}{3 (4.09)} = 9.65\ \frac{\text{m}}{\text{s}^2}
+g = frac(12 pi^2, 3 m) = frac(12 pi^2, 3 \( 4.09 \)) = 9.65 med upright("m") / upright("s")^2
 $$
 
 $$
-L = \sqrt{\frac{12b}{m}} = \sqrt{\frac{12 (0.713)}{(4.09)}} = 1.45\ \text{m}
+L = sqrt(frac(12 b, m)) = sqrt(frac(12 \( 0.713 \), \( 4.09 \))) = 1.45 med upright("m")
 $$

@@ -1,6 +1,5 @@
 ---
 layout: post
-mathjax: true
 title: "My First Experience With Plasma Physics"
 categories: PlasmaPhysics
 comments: true
@@ -48,19 +47,19 @@ Let $U_i$ be the ionization energy of the gas - i.e. the amount of thermal energ
 The Saha equation mathematically states the relationship as
 
 $$
-\frac{n_i}{n_n} \approx \left (2.4 \times 10^{21} \right) \frac{T^{\frac{3}{2}}}{n_i} e^{- \frac{U_i}{kT}}
+n_i / n_n approx (2.4 times 10^21) T^(3 / 2) / n_i e^(- frac(U_i, k T))
 $$
 
 Recalling that nitrogen makes up the highest amount in the Earth's atmosphere, we can approximate the atmosphere as made entirely of nitrogen, which has an ionization energy of $14.5$ eV.
-For air at room temperature, $n_n$ is approximately $3 \times 10^{25} \, \text{m}^{-3}$.
+For air at room temperature, $n_n$ is approximately $3 times 10^25 thin upright("m")^(- 3)$.
 Room temperature is around $300$ Kelvin, so by the Saha equation, we can estimate that the fractional ionization in the air we breath is extremely low:
 
 $$
-\frac{n_i}{n_n} \sim 10^{-122}
+n_i / n_n tilde.op 10^(- 122)
 $$
 
 We graph the visual representation using Asymptote:
-![Diagram 4]({{ site.url }}/assets/images/diagram4.png "Diagram 4")
+![Diagram 4](/assets/images/diagram4.png "Diagram 4")
 
 As you can see, as temperature is raised, the amount of ionization increases rapidly, eventually making $n_i = n_n$.
 That's why plasmas can't occur naturally on Earth, as life couldn't easily coexist with the plasma.
@@ -84,7 +83,7 @@ We now discuss collective behavior.
 In a plasma, there are charged particles: positive ions and negative electrons.
 These charges produce electric fields and their movement produces magnetic fields.
 
-Now, we consider the effect of two differently charged regions of plasma (separated by a distance $r$) on each other. Each exerts a force proportional to $1/r^2$.
+Now, we consider the effect of two differently charged regions of plasma (separated by a distance $r$) on each other. Each exerts a force proportional to $1 \/ r^2$.
 However, the solid angle inscribed increases proportionally to $r^3$, so the force actually increases as you go further out, as long as you stay within a region that contains plasma.
 
 In collisionless plasmas, the electromagnetic forces are much larger than the collisions between atoms, so the collision forces can be neglected completely.
@@ -98,7 +97,7 @@ Consider a gas in thermal equilibrium, which will have particles of all velociti
 The probability of having a certain velocity is proportional to the Boltzmann distribution:
 
 $$
-f(v) \propto \exp(- \frac{mv^2}{2kT})
+f \( v \) prop exp \( - frac(m v^2, 2 k T) \)
 $$
 
 Where $k$ is the Boltzmann constant and $T$ is the temperature of the gas.
@@ -106,19 +105,19 @@ We can see that the higher the temperature, the more likely it is that velocitie
 It can be shown from this distribution that for $f$ degrees of freedom, the average energy is
 
 $$
-\langle E \rangle = \frac{f}{2} kT
+chevron.l E chevron.r = f / 2 k T
 $$
 
 Since energy and temperature are so closely related, it is customary in plasma physics to give temperatures in units of energy.
-To convert, we suppose that $E=kT$ to avoid confusion on the value of $f$.
-Therefore, if we consider 1 eV, which is $1.6 \times 10^{-19}$ J, this corresponds to
+To convert, we suppose that $E = k T$ to avoid confusion on the value of $f$.
+Therefore, if we consider 1 eV, which is $1.6 times 10^(- 19)$ J, this corresponds to
 
 $$
-T = \frac{1.6 \times 10^{-19} \, \text{J}}{1.38 \times 10^{-23} \, \frac{\text{J}}{\text{K}}} = 11,600 \text{K}
+T = frac(1.6 times 10^(- 19) thin upright("J"), 1.38 times 10^(- 23) thin upright("J") / upright("K")) = 11 \, 600 upright("K")
 $$
 
 Therefore, 1eV corresponds to 11,600 K.
-By a 2eV plasma, we mean that $kT$ = 2 eV, or $\langle E \rangle = $ 3 eV in 3 dimensions.
+By a 2eV plasma, we mean that $k T$ = 2 eV, or $chevron.l E chevron.r =$ 3 eV in 3 dimensions.
 
 ### Interesting Phenomena
 
@@ -129,11 +128,11 @@ Each species can be in its own thermal equilibrium.
 
 Moreover, when there is a magnetic field applied can cause multiple temperatures to occur.
 That's because the Lorentz force has components both parallel and perpendicular to the magnetic field, so the velocity must have components perpendicular and parallel to the magentic field.
-This leads to Boltzmann distributions with temperatures $T_{\perp}$ and $T_{\parallel}$.
+This leads to Boltzmann distributions with temperatures $T_perp$ and $T_parallel$.
 
 ### Misconceptions
 
-Finally, people need to know that high temperature $\neq$ a lot of heat.
+Finally, people need to know that high temperature $eq.not$ a lot of heat.
 This is due to heat capacities and density changes.
 For example, the electron temperature inside a fluorescent light bulb is around 20,000 K.
 When you touch it, it doesn't really feel that hot.
@@ -150,44 +149,44 @@ Specifically, the electrons go to the cathode and the ions go to the anode.
 This effectively cancels out the field as sufficiently large distances from the balls.
 If there was no thermal motion, then there would be just as many charges in the cloud as in the ball, and no electric field would be present in the plasma outside of the clouds.
 On the other hand, if there is thermal motion, then at the edge of the cloud, the ions and electrons will be able to be free.
-Therefore, potentials on the order of $\frac{kT}{e}$ will leak into the plasma and cause an electric field to exist there.
+Therefore, potentials on the order of $frac(k T, e)$ will leak into the plasma and cause an electric field to exist there.
 
 Next, we try to compute the approximate thickness of this cloud of charge.
-Imagine that the potential on the surface of the ball is held at $\phi_0$ by the battery and is unaffected by the thermal motion of the particles.
-We want to compute $\phi(r)$.
-Assume that $\frac{m_i}{m_e} = \infty$, so the ions don't move.
-Using the Boltzmann distribution for a potential energy $q \phi$, we see that the distribution is proportional to
+Imagine that the potential on the surface of the ball is held at $phi.alt_0$ by the battery and is unaffected by the thermal motion of the particles.
+We want to compute $phi.alt \( r \)$.
+Assume that $m_i / m_e = oo$, so the ions don't move.
+Using the Boltzmann distribution for a potential energy $q phi.alt$, we see that the distribution is proportional to
 
 $$
-f(v) \propto \exp{(- \frac{mv^2}{kT} - \frac{q \phi}{kT})}
+f \( v \) prop exp \( - frac(m v^2, k T) - frac(q phi.alt, k T) \)
 $$
 
-Integrating over $v$, we find that the density of electrons $n_e$ is, recalling this distribution is also a Boltzmann distribution, with maximum density $n_{\infty}$
+Integrating over $v$, we find that the density of electrons $n_e$ is, recalling this distribution is also a Boltzmann distribution, with maximum density $n_oo$
 
 $$
-n_e = n_{\infty} \exp{-\frac{e \phi}{kT}}
+n_e = n_oo exp - frac(e phi.alt, k T)
 $$
 
 This means that Poisson's equation is, in the region where the thermal energy is much higher than the electrostatic
 
 $$
-\frac{\partial^2 \phi}{\partial r^2} = \frac{e n_{\infty}}{\epsilon_0} \left (e^{\frac{e \phi}{kT}} - 1 \right) \approx \frac{n_{\infty} e^2}{\epsilon_0 kT } \phi
+frac(partial^2 phi.alt, partial r^2) = frac(e n_oo, epsilon.alt_0) (e^(frac(e phi.alt, k T)) - 1) approx frac(n_oo e^2, epsilon.alt_0 k T) phi.alt
 $$
 
-Solving after defining the Debye length as $\lambda_D = \sqrt{\frac{\epsilon_0 kT}{e^2 n_{\infty}}}$, we find that
+Solving after defining the Debye length as $lambda_D = sqrt(frac(epsilon.alt_0 k T, e^2 n_oo))$, we find that
 
 $$
-\phi(r) = \phi_0 \exp{- \frac{r}{\lambda_D}}
+phi.alt \( r \) = phi.alt_0 exp - r / lambda_D
 $$
 
 The Debye length is the measure of shielding distance that we were looking for.
-As density increases, so does $\lambda_D$, as we expect.
+As density increases, so does $lambda_D$, as we expect.
 Furthermore, it decreases with temperature, as more thermal energy means greater ability to break free of the potential applied by the battery.
 Finally, it is electrons only that are able to do the shielding, as they are much more mobile (we have assumed that the ions don't move at all).
 
 ### Quasineutrality
 
-If the dimensions $L$ of the system are much larger than the Debye length $\lambda_D$ of the plasma, then whatever local charge concentrations arise, they can be shielded using the Debye effect, leaving most of the remaining plasma free from electric fields. One condition for an ionized gas to be a plasma to be classified as a plasma is $\lambda_D \ll L$.
+If the dimensions $L$ of the system are much larger than the Debye length $lambda_D$ of the plasma, then whatever local charge concentrations arise, they can be shielded using the Debye effect, leaving most of the remaining plasma free from electric fields. One condition for an ionized gas to be a plasma to be classified as a plasma is $lambda_D lt.double L$.
 
 ## 1.5 The Plasma Parameter
 
@@ -195,12 +194,12 @@ Consider a sphere that has a radius of the Debye length.
 The number of particles $N_D$ in this sphere is
 
 $$
-N_D = \frac{4}{3} \pi n \lambda_D^3
+N_D = 4 / 3 pi n lambda_D^3
 $$
 This is an estimate for the number of particles that is in one of the Debye clouds. In order for the cloud-forming behavior to be valid, we must have enough particles, so
 
 $$
-N_D \gg 1
+N_D gt.double 1
 $$
 
 ## 1.6 Criteria for Plasmas
@@ -209,10 +208,10 @@ $$
 
 The third condition for being a plasma has to do with collisions.
 In order to be *weird* like a plasma, we need an ionized gas to not collide frequently, or else it behaves like a normal fluid, and electromagnetic interactions are insignificant compared to collisions.
-If $\omega$ is the frquency of typical plasma oscillations and $\tau$ is the mean free time between oscillations, then we require
+If $omega$ is the frquency of typical plasma oscillations and $tau$ is the mean free time between oscillations, then we require
 
 $$
-\omega \tau > 1
+omega tau > 1
 $$
 
 ### Putting it All Together
@@ -220,13 +219,13 @@ $$
 The three conditions arise
 
 $$
-\lambda_D \ll 1
+lambda_D lt.double 1
 $$
 
 $$
-\omega \tau > 1
+omega tau > 1
 $$
 
 $$
-\omega \tau > 1
+omega tau > 1
 $$

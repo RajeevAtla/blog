@@ -1,0 +1,39 @@
+[default]
+extend-ignore-re = [
+    '''(?ms)^\x60\x60\x60[^\n]*\n.*?^\x60\x60\x60[ \t]*$''',
+    '''(?s)\$\$.*?\$\$''',
+    '''\$[^$\r\n]*\$''',
+]
+
+[default.extend-words]
+Atla = "Atla"
+Asymptote = "Asymptote"
+nabla = "nabla"
+plasmaphysics = "plasmaphysics"
+thermo = "thermo"
+
+[type.archive]
+extend-glob = ["[0-9][0-9][0-9][0-9]-*.md"]
+
+# Preserve spelling in archived posts during the rendering migration.
+[type.archive.extend-words]
+Occurence = "Occurence"
+coeffiecients = "coeffiecients"
+Couloumb = "Couloumb"
+betwen = "betwen"
+Evaulating = "Evaulating"
+intertia = "intertia"
+Subsituting = "Subsituting"
+ususal = "ususal"
+interesection = "interesection"
+trully = "trully"
+acheived = "acheived"
+prescence = "prescence"
+similiarity = "similiarity"
+componenets = "componenets"
+descibe = "descibe"
+lessson = "lessson"
+magentic = "magentic"
+frquency = "frquency"
+inhomogenous = "inhomogenous"
+occcurs = "occcurs"
