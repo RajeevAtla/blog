@@ -129,22 +129,54 @@ math {
 .post-list img {
   display: block;
   max-width: 100%;
+  height: auto;
   margin-inline: auto;
+}
+.post-content p:has(> img:only-child),
+.post-list p:has(> img:only-child) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
 }
 .post-content img[src*="/assets/images/"] {
   background-color: light-dark(transparent, #fff);
 }
 .asymptote-code {
-  margin-block: 0 15px;
-  border: 1px solid var(--dark-line);
-  border-radius: 3px;
+  margin-block: 1rem;
+  --disclosure-line: light-dark(#d4d4d4, #565656);
+  --disclosure-fill: light-dark(#f6f6f6, #252525);
 }
 .asymptote-code summary {
-  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding-inline: 0.85rem;
+  border: 1px solid var(--disclosure-line);
+  border-radius: 5px;
+  background: var(--dark-code);
+  color: var(--dark-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  list-style: none;
   cursor: pointer;
 }
+.asymptote-code summary::-webkit-details-marker {
+  display: none;
+}
+.asymptote-code summary::before {
+  content: "";
+  inline-size: 0.38rem;
+  block-size: 0.38rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.asymptote-code[open] summary::before {
+  transform: rotate(45deg);
+}
 .asymptote-code summary:hover {
-  background-color: light-dark(#f3f3f3, #303030);
+  background-color: var(--disclosure-fill);
 }
 .asymptote-code summary:focus-visible {
   outline: 2px solid var(--dark-link);
@@ -155,11 +187,17 @@ math {
   display: none;
 }
 .asymptote-code pre {
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--dark-line);
-  border-radius: 0;
+  margin: 0.5rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--disclosure-line);
+  border-radius: 5px;
+  background: var(--disclosure-fill);
+  font-size: 0.875rem;
+  line-height: 1.45;
   overflow-x: auto;
+}
+.asymptote-code pre code {
+  background: transparent;
 }
 .boxed-equation math {
   width: fit-content;
