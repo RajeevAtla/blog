@@ -7,7 +7,7 @@ use std::{
 
 use anyhow::{Context, Result, bail, ensure};
 use chrono::NaiveDate;
-use pulldown_cmark::{CowStr, Event, Options, Parser, Tag, TagEnd, html};
+use pulldown_cmark::{CodeBlockKind, CowStr, Event, Options, Parser, Tag, TagEnd, html};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -304,7 +304,26 @@ fn render_markdown(
 ) -> Result<(String, String)> {
     let mut events = Vec::new();
     let mut excerpt_end = None;
+    let mut asymptote = false;
     for (event, offset) in Parser::new_ext(markdown, markdown_options()).into_offset_iter() {
+        if let Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(language))) = &event
+            && language
+                .split_whitespace()
+                .next()
+                .is_some_and(|name| name.eq_ignore_ascii_case("asymptote"))
+        {
+            asymptote = true;
+            events.push(Event::Html(
+                concat!(
+                    "<details class=\"asymptote-code\"><summary>",
+                    "<span class=\"code-expand\">Expand code</span>",
+                    "<span class=\"code-collapse\">Collapse code</span>",
+                    "</summary>\n"
+                )
+                .into(),
+            ));
+        }
+        let ends_asymptote = asymptote && matches!(event, Event::End(TagEnd::CodeBlock));
         let event = match event {
             Event::InlineMath(_) | Event::DisplayMath(_) => {
                 let display = matches!(event, Event::DisplayMath(_));
@@ -343,6 +362,10 @@ fn render_markdown(
         };
         let ends_paragraph = matches!(event, Event::End(TagEnd::Paragraph));
         events.push(event);
+        if ends_asymptote {
+            events.push(Event::Html("</details>\n".into()));
+            asymptote = false;
+        }
         if ends_paragraph && excerpt_end.is_none() {
             excerpt_end = Some(events.len());
         }

@@ -125,8 +125,41 @@ table th {
 math {
   color: inherit;
 }
+.post-content img,
+.post-list img {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
 .post-content img[src*="/assets/images/"] {
   background-color: light-dark(transparent, #fff);
+}
+.asymptote-code {
+  margin-block: 0 15px;
+  border: 1px solid var(--dark-line);
+  border-radius: 3px;
+}
+.asymptote-code summary {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+.asymptote-code summary:hover {
+  background-color: light-dark(#f3f3f3, #303030);
+}
+.asymptote-code summary:focus-visible {
+  outline: 2px solid var(--dark-link);
+  outline-offset: 2px;
+}
+.asymptote-code:not([open]) .code-collapse,
+.asymptote-code[open] .code-expand {
+  display: none;
+}
+.asymptote-code pre {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--dark-line);
+  border-radius: 0;
+  overflow-x: auto;
 }
 .boxed-equation math {
   width: fit-content;
