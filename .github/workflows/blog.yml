@@ -3,7 +3,6 @@ name: Build and deploy blog
 on:
   pull_request:
   push:
-    branches: [master, rust-blog]
   workflow_dispatch:
 
 permissions:

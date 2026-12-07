@@ -110,9 +110,13 @@ table th {
 .display-math {
   display: block;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 math {
   color: inherit;
+}
+.post-content img[src*="/assets/images/"] {
+  background-color: light-dark(transparent, #fff);
 }
 .boxed-equation math {
   width: fit-content;
