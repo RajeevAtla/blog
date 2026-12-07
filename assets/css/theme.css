@@ -78,32 +78,42 @@ table th {
 }
 .theme-control {
   position: absolute;
-  inset-block-start: 0;
+  inset-block-start: 5px;
   inset-inline-end: 30px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--dark-muted);
-  font-size: 0.875rem;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
 }
-.theme-control select {
-  margin-inline-start: 0.35rem;
-  color: var(--dark-text);
-  background-color: var(--dark-code);
-  font: inherit;
+.theme-control:hover {
+  background-color: light-dark(#f3f3f3, #303030);
 }
-.theme-control select:focus-visible {
+.theme-control:focus-visible {
   outline: 2px solid var(--dark-link);
   outline-offset: 2px;
+}
+.theme-control svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-control[aria-pressed="false"] .theme-sun,
+.theme-control[aria-pressed="true"] .theme-moon {
+  display: none;
 }
 @media screen and (max-width: 1300px) {
   .theme-control {
     inset-inline-end: 15px;
-  }
-}
-@media screen and (max-width: 320px) {
-  .theme-control {
-    font-size: 0.75rem;
-  }
-  .theme-control select {
-    margin-inline-start: 0;
   }
 }
 

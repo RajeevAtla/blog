@@ -2,7 +2,7 @@
   const key = "blog-theme";
   const root = document.documentElement;
   const isTheme = (value) => value === "light" || value === "dark";
-  let choice = "system";
+  let choice;
 
   try {
     const saved = localStorage.getItem(key);
@@ -11,23 +11,26 @@
     // CSS still follows the system preference when storage is unavailable.
   }
 
-  function apply(value) {
-    if (isTheme(value)) root.dataset.theme = value;
-    else delete root.dataset.theme;
-  }
-
-  apply(choice);
+  if (choice) root.dataset.theme = choice;
 
   document.addEventListener("DOMContentLoaded", () => {
     const control = document.querySelector("#theme");
-    control.value = choice;
-    control.parentElement.hidden = false;
-    control.addEventListener("change", () => {
-      const value = control.value;
-      apply(value);
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const dark = () => (choice ? choice === "dark" : system.matches);
+    const update = () => {
+      control.setAttribute("aria-pressed", String(dark()));
+      control.title = dark() ? "Switch to light mode" : "Switch to dark mode";
+    };
+
+    update();
+    control.hidden = false;
+    system.addEventListener("change", update);
+    control.addEventListener("click", () => {
+      choice = dark() ? "light" : "dark";
+      root.dataset.theme = choice;
+      update();
       try {
-        if (isTheme(value)) localStorage.setItem(key, value);
-        else localStorage.removeItem(key);
+        localStorage.setItem(key, choice);
       } catch {
         // The preference still applies to the current page.
       }
