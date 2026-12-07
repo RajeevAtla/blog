@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Install Rust
         run: rustup show
-      - uses: typst-community/setup-typst@v4
+      - uses: typst-community/setup-typst@v5.3.3
         with:
           typst-version: 0.15.0
       - name: Check Rust
@@ -34,7 +34,7 @@ jobs:
         run: |
           cargo run --locked --release -- --production
           python3 script/check_site.py
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.0
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         with:
           path: dist
@@ -55,4 +55,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
